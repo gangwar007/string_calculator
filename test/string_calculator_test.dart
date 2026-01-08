@@ -20,11 +20,17 @@ void main() {
     test('two comma-separated numbers return their sum', () {
       expect(calculator.add('1,5'), 6);
     });
+    test('handles zero as input', () {
+      expect(calculator.add('0'), 0);
+    });
   });
 
   group('Step 2: Handle any amount of numbers', () {
     test('five numbers return their sum', () {
       expect(calculator.add('1,2,3,4,5'), 15);
+    });
+    test('ten numbers return their sum', () {
+      expect(calculator.add('1,2,3,4,5,6,7,8,9,10'), 55);
     });
   });
 
@@ -32,11 +38,29 @@ void main() {
     test('newline between numbers works', () {
       expect(calculator.add('1\n2,3'), 6);
     });
+    test('mixed commas and newlines work', () {
+      expect(calculator.add('1\n2,3\n4,5'), 15);
+    });
   });
 
   group('Step 4: Custom delimiters', () {
     test('semicolon delimiter works', () {
       expect(calculator.add('//;\n1;2'), 3);
+    });
+    test('pipe delimiter works', () {
+      expect(calculator.add('//|\n1|2|3'), 6);
+    });
+
+    test('asterisk delimiter works', () {
+      expect(calculator.add('//*\n1*2*3*4'), 10);
+    });
+
+    test('custom delimiter with multiple numbers', () {
+      expect(calculator.add('//;\n1;2;3;4;5'), 15);
+    });
+
+    test('custom delimiter with newlines', () {
+      expect(calculator.add('//;\n1;2\n3'), 6);
     });
   });
 
