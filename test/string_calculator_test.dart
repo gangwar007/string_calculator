@@ -89,6 +89,17 @@ void main() {
       expect(calculator.add('2,1001'), 2);
     });
 
+    test('multiple numbers over 1000 are ignored', () {
+      expect(calculator.add('1,2,1001,3,1500'), 6);
+    });
+
+    test('all numbers over 1000 returns 0', () {
+      expect(calculator.add('1001,1500,2000'), 0);
+    });
+
+    test('works with custom delimiter', () {
+      expect(calculator.add('//;\n1;1001;2'), 3);
+    });
 
   });
 
