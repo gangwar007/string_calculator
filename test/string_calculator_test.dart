@@ -15,4 +15,8 @@ void main() {
   test('single number returns that number', () {
     expect(calculator.add('1'), 1);
   });
+
+  test('two comma-separated numbers return their sum', () {
+    expect(calculator.add('1,5'), 6);
+  });
 }
