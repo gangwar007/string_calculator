@@ -106,7 +106,18 @@ void main() {
     test('three-character delimiter works', () {
       expect(calculator.add('//[***]\n1***2***3'), 6);
     });
-    
+    test('multi-character delimiter with more numbers', () {
+      expect(calculator.add('//[::]\n1::2::3::4'), 10);
+    });
+
+    test('long delimiter works', () {
+      expect(calculator.add('//[----]\n1----2----3'), 6);
+    });
+
+    test('multi-char delimiter ignores numbers over 1000', () {
+      expect(calculator.add('//[***]\n1***1001***2'), 3);
+    });
+
   });
 
 
