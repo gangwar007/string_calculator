@@ -80,4 +80,13 @@ void main() {
 
   });
 
+  group('Step 6: Ignore numbers greater than 1000', () {
+    test('number equal to 1000 is included', () {
+      expect(calculator.add('2,1000'), 1002);
+    });
+
+
+  });
+
+
 }
