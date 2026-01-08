@@ -148,4 +148,23 @@ void main() {
   });
 
 
+  group('Edge cases', () {
+    test('numbers with spaces are handled', () {
+      expect(calculator.add('1, 2, 3'), 6);
+    });
+
+    test('multiple zeros return 0', () {
+      expect(calculator.add('0,0,0'), 0);
+    });
+
+    test('large numbers under 1000 work', () {
+      expect(calculator.add('100,200,300,400'), 1000);
+    });
+
+    test('single number over 1000 returns 0', () {
+      expect(calculator.add('1001'), 0);
+    });
+  });
+
+
 }
