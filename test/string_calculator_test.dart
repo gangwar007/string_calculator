@@ -100,7 +100,13 @@ void main() {
     test('works with custom delimiter', () {
       expect(calculator.add('//;\n1;1001;2'), 3);
     });
+  });
 
+  group('Step 7: Multi-character delimiters', () {
+    test('three-character delimiter works', () {
+      expect(calculator.add('//[***]\n1***2***3'), 6);
+    });
+    
   });
 
 
