@@ -40,4 +40,15 @@ void main() {
     });
   });
 
+  group('Step 5: Negative numbers', () {
+    test('single negative throws exception', () {
+      expect(
+            () => calculator.add('1,-2,3'),
+        throwsA(predicate((e) =>
+        e is Exception &&
+            e.toString().contains('negative numbers not allowed -2'))),
+      );
+    });
+  });
+
 }
