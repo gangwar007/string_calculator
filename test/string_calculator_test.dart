@@ -28,4 +28,10 @@ void main() {
     });
   });
 
+  group('Step 3: Handle newlines', () {
+    test('newline between numbers works', () {
+      expect(calculator.add('1\n2,3'), 6);
+    });
+  });
+
 }
