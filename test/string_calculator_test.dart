@@ -49,6 +49,17 @@ void main() {
             e.toString().contains('negative numbers not allowed -2'))),
       );
     });
+
+    test('multiple negatives show all in exception', () {
+      expect(
+            () => calculator.add('1,-2,-3,4'),
+        throwsA(predicate((e) =>
+        e is Exception &&
+            e.toString().contains('-2') &&
+            e.toString().contains('-3'))),
+      );
+    });
+
   });
 
 }
