@@ -85,6 +85,10 @@ void main() {
       expect(calculator.add('2,1000'), 1002);
     });
 
+    test('number equal to 1001 is ignored', () {
+      expect(calculator.add('2,1001'), 2);
+    });
+
 
   });
 
