@@ -34,4 +34,10 @@ void main() {
     });
   });
 
+  group('Step 4: Custom delimiters', () {
+    test('semicolon delimiter works', () {
+      expect(calculator.add('//;\n1;2'), 3);
+    });
+  });
+
 }
