@@ -7,21 +7,27 @@ class StringCalculator {
         return 0;
       }
 
-      String delimiter = ',';
-      String numbersToProcess = numbers;
-
-      if (numbers.startsWith('//')) {
-        final delimiterEndIndex = numbers.indexOf('\n');
-        delimiter = numbers.substring(2, delimiterEndIndex);
-        numbersToProcess = numbers.substring(delimiterEndIndex + 1);
-      }
-
-      numbersToProcess = numbersToProcess.replaceAll('\n', delimiter);
-      final numberList = numbersToProcess
-          .split(delimiter)
-          .map((s) => int.parse(s))
-          .toList();
+      final delimiter = _extractDelimiter(numbers);
+      final numbersToProcess = _extractNumbers(numbers);
+      final normalized = numbersToProcess.replaceAll('\n', delimiter);
+      final numberList = normalized.split(delimiter).map((s) => int.parse(s)).toList();
 
       return numberList.fold(0, (sum, num) => sum + num);
+    }
+
+    String _extractDelimiter(String numbers) {
+      if (!numbers.startsWith('//')) {
+        return ',';
+      }
+      final delimiterEndIndex = numbers.indexOf('\n');
+      return numbers.substring(2, delimiterEndIndex);
+    }
+
+    String _extractNumbers(String numbers) {
+      if (!numbers.startsWith('//')) {
+        return numbers;
+      }
+      final delimiterEndIndex = numbers.indexOf('\n');
+      return numbers.substring(delimiterEndIndex + 1);
   }
 }
