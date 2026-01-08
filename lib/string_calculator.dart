@@ -7,8 +7,12 @@ class StringCalculator {
         return 0;
       }
 
-      // Parse the input as a number
-      final number = int.parse(numbers);
-      return number;
+      // Split by comma and sum all numbers
+      final parts = numbers.split(',');
+      int sum = 0;
+      for (final part in parts) {
+        sum += int.parse(part);
+      }
+      return sum;
   }
 }
