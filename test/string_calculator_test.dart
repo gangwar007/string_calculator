@@ -60,6 +60,15 @@ void main() {
       );
     });
 
+    test('all negative numbers throw exception', () {
+      expect(
+            () => calculator.add('-1,-2,-3'),
+        throwsA(predicate((e) =>
+        e is Exception &&
+            e.toString().contains('negative numbers not allowed'))),
+      );
+    });
+
   });
 
 }
