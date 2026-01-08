@@ -120,5 +120,12 @@ void main() {
 
   });
 
+  group('Step 8: Multiple delimiters', () {
+    test('two single-character delimiters work', () {
+      expect(calculator.add('//[*][%]\n1*2%3'), 6);
+    });
+
+  });
+
 
 }
