@@ -7,12 +7,8 @@ class StringCalculator {
         return 0;
       }
 
-      // Split by comma, parse numbers, and sum them
-      final numberList = numbers
-          .split(',')
-          .map((s) => int.parse(s))
-          .toList();
-
+      final normalized = numbers.replaceAll('\n', ',');
+      final numberList = normalized.split(',').map((s) => int.parse(s)).toList();
       return numberList.fold(0, (sum, num) => sum + num);
   }
 }
