@@ -125,6 +125,26 @@ void main() {
       expect(calculator.add('//[*][%]\n1*2%3'), 6);
     });
 
+    test('multiple multi-character delimiters work', () {
+      expect(calculator.add('//[**][%%]\n1**2%%3'), 6);
+    });
+
+    test('three delimiters work', () {
+      expect(calculator.add('//[*][%][;]\n1*2%3;4'), 10);
+    });
+
+    test('mixed length delimiters work', () {
+      expect(calculator.add('//[*][:::]\n1*2:::3'), 6);
+    });
+
+    test('multiple delimiters with newlines work', () {
+      expect(calculator.add('//[*][%]\n1*2%3\n4'), 10);
+    });
+
+    test('multiple delimiters ignore numbers over 1000', () {
+      expect(calculator.add('//[*][%]\n1*1001%2'), 3);
+    });
+
   });
 
 
