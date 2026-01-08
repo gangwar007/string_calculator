@@ -12,6 +12,11 @@ class StringCalculator {
       final normalized = numbersToProcess.replaceAll('\n', delimiter);
       final numberList = normalized.split(delimiter).map((s) => int.parse(s)).toList();
 
+      final negatives = numberList.where((n) => n < 0).toList();
+      if (negatives.isNotEmpty) {
+        throw Exception('negative numbers not allowed ${negatives.join(', ')}');
+      }
+
       return numberList.fold(0, (sum, num) => sum + num);
     }
 
