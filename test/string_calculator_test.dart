@@ -8,15 +8,23 @@ void main() {
     calculator = StringCalculator();
   });
 
-  test('empty string returns 0', () {
-    expect(calculator.add(''), 0);
+  group('Step 1: Basic functionality', () {
+    test('empty string returns 0', () {
+      expect(calculator.add(''), 0);
+    });
+
+    test('single number returns that number', () {
+      expect(calculator.add('1'), 1);
+    });
+
+    test('two comma-separated numbers return their sum', () {
+      expect(calculator.add('1,5'), 6);
+    });
   });
 
-  test('single number returns that number', () {
-    expect(calculator.add('1'), 1);
-  });
-
-  test('two comma-separated numbers return their sum', () {
-    expect(calculator.add('1,5'), 6);
+  group('Step 2: Handle any amount of numbers', () {
+    test('five numbers return their sum', () {
+      expect(calculator.add('1,2,3,4,5'), 15);
+    });
   });
 }
