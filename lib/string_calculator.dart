@@ -7,7 +7,8 @@ class StringCalculator {
         return 0;
       }
 
-      // Step 1: Handle single number
-      return int.parse(numbers);
+      // Parse the input as a number
+      final number = int.parse(numbers);
+      return number;
   }
 }
